@@ -104,7 +104,7 @@
 
                     <li>
                         <a href="frmListaProduto.php">
-                            Gerenciar produtos
+                            LISTA PRODUTOS
                         </a>
                     </li>
                 <?php }?>
