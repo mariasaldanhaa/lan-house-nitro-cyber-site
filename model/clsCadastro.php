@@ -70,6 +70,12 @@ class clsCadastro extends clsComum{
         return $conexao->executaSQL($sql);
     }
 
+    public function pegaFuncionarios(){
+    $conexao = new clsConexao();
+    $sql = "SELECT * FROM tb_cadastro WHERE tipo = 'funcionario'";
+    return $conexao->executaSQL($sql);
+    }
+
     public function salvar($novoCadastro = true) {
 
     # salva foto

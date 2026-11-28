@@ -69,7 +69,7 @@
 
                             <li>
                                 <a href="frmNovoCadastro.php">
-                                    Cadastro
+                                    Cadastra
                                 </a>
                             </li>
                         <?php } ?>
@@ -116,9 +116,13 @@
                                 Gerenciar usuários
                             </a>
                         </li>
-
+                    <?php }?>
+                    <?php if(
+                        isset($_SESSION['tipo']) &&
+                        ($_SESSION['tipo'] === 'administrador' || $_SESSION['tipo'] === 'funcionario')
+                    ) {?>
                         <li>
-                            <a href="frmListaProduto.php">
+                            <a href="frmNovoProduto.php">
                                 Gerenciar produtos
                             </a>
                         </li>
