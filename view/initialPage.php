@@ -21,6 +21,24 @@
             ORDER BY p.id_produto DESC";
 
     $resultado = $mysqli->query($sql);
+
+    $sqlPromocoes = "SELECT
+                    p.id_produto,
+                    p.nome_produto,
+                    p.descricao_produto,
+                    p.preco_produto,
+                    p.preco_promocional_produto,
+                    p.categoria_produto,
+                    p.estoque_produto,
+                    i.caminho_imagem
+                FROM tb_produto p
+                LEFT JOIN imagem_produto i
+                    ON p.id_produto = i.id_produto
+                WHERE p.preco_promocional_produto IS NOT NULL
+                  AND p.preco_promocional_produto > 0
+                ORDER BY p.id_produto DESC";
+
+    $resultadoPromocoes = $mysqli->query($sqlPromocoes);
 ?>
 
 <!DOCTYPE html>
@@ -69,7 +87,7 @@
 
                             <li>
                                 <a href="frmNovoCadastro.php">
-                                    Cadastro
+                                    Cadastra
                                 </a>
                             </li>
                         <?php } ?>
@@ -106,20 +124,25 @@
                         </a>
                     </li>
 
-                    <li>
-                        |
-                    </li>
+                    <?php if(
+                        isset($_SESSION['tipo']) &&
+                        ($_SESSION['tipo'] === 'administrador' || $_SESSION['tipo'] === 'funcionario')
+                    ) {?>
+                        <li>
+                            |
+                        </li>
+
+                        <li>
+                            <a href="frmNovoProduto.php">
+                                Gerenciar produtos
+                            </a>
+                        </li>
+                    <?php }?>
 
                     <?php if (isset($_SESSION['tipo']) && $_SESSION['tipo'] === 'administrador') { ?>
                         <li>
                             <a href="frmListaCadastro.php">
                                 Gerenciar usuários
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="frmListaProduto.php">
-                                Gerenciar produtos
                             </a>
                         </li>
                     <?php }?>
@@ -189,6 +212,12 @@
                                     </div>
                                 </div>
 
+                                <a
+                                    class="link-detalhes"
+                                    href="frmDetalheProduto.php?id_produto=<?= (int) $produto['id_produto'] ?>"
+                                >
+                                    Ver detalhes
+                                </a>
                             </div>
                         <?php } ?>
 
@@ -203,6 +232,61 @@
         <section>
             <div id="promotions">
                 <h2>Promoções</h2>
+                
+                <div class="list-products">
+                    <?php if ($resultadoPromocoes && $resultadoPromocoes->num_rows > 0) { ?>
+
+                        <?php while ($produto = $resultadoPromocoes->fetch_assoc()) { ?>
+                            <div class="card-produto">
+
+                                <div class="imagem-produto">
+                                    <?php if (!empty($produto['caminho_imagem'])) { ?>
+                                        <img
+                                            src="<?= htmlspecialchars($produto['caminho_imagem']) ?>"
+                                            alt="<?= htmlspecialchars($produto['nome_produto']) ?>"
+                                        >
+                                    <?php } else { ?>
+                                        <div class="sem-imagem">Imagem indisponível</div>
+                                    <?php } ?>
+                                </div>
+
+                                <div class="info-produto">
+                                    <p class="categoria-produto">
+                                        <?= htmlspecialchars($produto['categoria_produto']) ?>
+                                    </p>
+
+                                    <h3>
+                                        <?= htmlspecialchars($produto['nome_produto']) ?>
+                                    </h3>
+
+                                    <p class="descricao-produto">
+                                        <?= htmlspecialchars($produto['descricao_produto']) ?>
+                                    </p>
+
+                                    <div class="precos-produto">
+                                        <?php if ($produto['preco_promocional_produto'] !== null) { ?>
+                                            <span class="preco-original">
+                                                R$ <?= number_format((float) $produto['preco_produto'], 2, ',', '.') ?>
+                                            </span>
+
+                                            <span class="preco-promocional">
+                                                R$ <?= number_format((float) $produto['preco_promocional_produto'], 2, ',', '.') ?>
+                                            </span>
+                                        <?php } else { ?>
+                                            <span class="preco-normal">
+                                                R$ <?= number_format((float) $produto['preco_produto'], 2, ',', '.') ?>
+                                            </span>
+                                        <?php } ?>
+                                    </div>
+                                </div>
+
+                            </div>
+                        <?php } ?>
+
+                    <?php } else { ?>
+                        <p class="nenhum-produto">Nenhum produto em promoção no momento.</p>
+                    <?php } ?>
+                </div>
             </div>
         </section>
 

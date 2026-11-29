@@ -110,5 +110,104 @@
                 return false;
             }
         }
+
+        public function buscarPorId($idProduto) {
+            $conexao = new clsConexao();
+            $mysqli = $conexao->getConexao();
+
+            $sql = "SELECT
+                        p.id_produto,
+                        p.nome_produto,
+                        p.descricao_produto,
+                        p.preco_produto,
+                        p.categoria_produto,
+                        p.estoque_produto,
+                        p.preco_promocional_produto,
+                        i.caminho_imagem
+                    FROM tb_produto p
+                    LEFT JOIN imagem_produto i
+                        ON p.id_produto = i.id_produto
+                    WHERE p.id_produto = ?";
+
+            $stmt = $mysqli->prepare($sql);
+            $stmt->bind_param("i", $idProduto);
+            $stmt->execute();
+
+            $resultado = $stmt->get_result();
+
+            if ($resultado->num_rows === 0) {
+                return false;
+            }
+
+            return $resultado->fetch_assoc();
+        }
+
+        public function atualizar() {
+            $conexao = new clsConexao();
+            $mysqli = $conexao->getConexao();
+
+            $sql = "UPDATE tb_produto
+                    SET nome_produto = ?,
+                        descricao_produto = ?,
+                        preco_produto = ?,
+                        categoria_produto = ?,
+                        estoque_produto = ?,
+                        preco_promocional_produto = ?
+                    WHERE id_produto = ?";
+
+            $stmt = $mysqli->prepare($sql);
+
+            $preco = (float) $this->preco;
+            $estoque = (int) $this->estoque;
+            $precoPromocional = ($this->precoPromocional === null ||
+                                $this->precoPromocional === '')
+                ? null
+                : (float) $this->precoPromocional;
+
+            $idProduto = (int) $this->id;
+
+            $stmt->bind_param(
+                "ssdsidi",
+                $this->nome,
+                $this->descricao,
+                $preco,
+                $this->categoria,
+                $estoque,
+                $precoPromocional,
+                $idProduto
+            );
+
+            return $stmt->execute();
+        }
+
+        public function atualizarImagem($idProduto, $caminhoImagem) {
+            $conexao = new clsConexao();
+            $mysqli = $conexao->getConexao();
+
+            $sql = "SELECT id_produto
+                    FROM imagem_produto
+                    WHERE id_produto = ?";
+
+            $stmt = $mysqli->prepare($sql);
+            $stmt->bind_param("i", $idProduto);
+            $stmt->execute();
+
+            $resultado = $stmt->get_result();
+
+            if ($resultado->num_rows > 0) {
+                $sql = "UPDATE imagem_produto
+                        SET caminho_imagem = ?
+                        WHERE id_produto = ?";
+            } else {
+                $sql = "INSERT INTO imagem_produto
+                        (caminho_imagem, id_produto)
+                        VALUES (?, ?)";
+            }
+
+            $stmtImagem = $mysqli->prepare($sql);
+            $stmtImagem->bind_param("si", $caminhoImagem, $idProduto);
+
+            return $stmtImagem->execute();
+        }
     }
 ?>

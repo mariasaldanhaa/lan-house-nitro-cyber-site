@@ -5,10 +5,14 @@ const btnUpload = document.getElementById('btnUpload');
 
 btnUpload.style.display = 'none';
 
+const areaCropper = document.getElementById('areaCropper');
+
 txtCaminhoImagem.addEventListener('change', (event) => {
     const file = event.target.files[0];
 
     if (file) {
+        areaCropper.classList.add('ativo');
+
         const reader = new FileReader();
         reader.onload = () => {
             previsaoImagem.src = reader.result;
@@ -20,7 +24,14 @@ txtCaminhoImagem.addEventListener('change', (event) => {
 
             cropper = new Cropper(previsaoImagem, {
                 aspectRatio: 1,
-                viewMode: 2
+                viewMode: 1, // impede que a area de corte ultrapasse os limites
+                autoCropArea: 0.8, // define o tamanho inicila da area
+                responsive: true, // cropper se ajsuta ao tamanho da tela
+                background: false, //esconde fundo quadriculado
+                movable: true, // permite arrastar imagem
+                zoomable: true, // permite aproximar ou afastar a imagem
+                cropBoxMovable: true, // permite mover o retangulo de corte
+                cropBoxResizable: true // permite aumentar ou diminuir o retangulo
             });
 
             btnUpload.style.display = 'inline';

@@ -338,6 +338,21 @@ footer {
     grid-column: 1 / -1;
 }
 
+.link-detalhes {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: var(--cor-primaria-principal);
+    color: var(--cor-texto-titulos);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.link-detalhes:hover {
+    background-color: #1b5fa8;
+}
+
 /* ---------- responsividade ---------- */
 @media (max-width: 600px) {
     #header nav {
