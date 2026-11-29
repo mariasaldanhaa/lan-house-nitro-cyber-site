@@ -21,6 +21,24 @@
             ORDER BY p.id_produto DESC";
 
     $resultado = $mysqli->query($sql);
+
+    $sqlPromocoes = "SELECT
+                    p.id_produto,
+                    p.nome_produto,
+                    p.descricao_produto,
+                    p.preco_produto,
+                    p.preco_promocional_produto,
+                    p.categoria_produto,
+                    p.estoque_produto,
+                    i.caminho_imagem
+                FROM tb_produto p
+                LEFT JOIN imagem_produto i
+                    ON p.id_produto = i.id_produto
+                WHERE p.preco_promocional_produto IS NOT NULL
+                  AND p.preco_promocional_produto > 0
+                ORDER BY p.id_produto DESC";
+
+    $resultadoPromocoes = $mysqli->query($sqlPromocoes);
 ?>
 
 <!DOCTYPE html>
@@ -210,9 +228,9 @@
                 <h2>Promoções</h2>
                 
                 <div class="list-products">
-                    <?php if ($resultado && $resultado->num_rows > 0) { ?>
+                    <?php if ($resultadoPromocoes && $resultadoPromocoes->num_rows > 0) { ?>
 
-                        <?php while ($produto = $resultado->fetch_assoc()) { ?>
+                        <?php while ($produto = $resultadoPromocoes->fetch_assoc()) { ?>
                             <div class="card-produto">
 
                                 <div class="imagem-produto">
@@ -260,7 +278,7 @@
                         <?php } ?>
 
                     <?php } else { ?>
-                        <p class="nenhum-produto">Nenhum produto cadastrado no momento.</p>
+                        <p class="nenhum-produto">Nenhum produto em promoção no momento.</p>
                     <?php } ?>
                 </div>
             </div>
