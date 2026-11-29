@@ -106,24 +106,25 @@
                         </a>
                     </li>
 
-                    <li>
-                        |
-                    </li>
-
-                    <?php if (isset($_SESSION['tipo']) && $_SESSION['tipo'] === 'administrador') { ?>
-                        <li>
-                            <a href="frmListaCadastro.php">
-                                Gerenciar usuários
-                            </a>
-                        </li>
-                    <?php }?>
                     <?php if(
                         isset($_SESSION['tipo']) &&
                         ($_SESSION['tipo'] === 'administrador' || $_SESSION['tipo'] === 'funcionario')
                     ) {?>
                         <li>
+                            |
+                        </li>
+
+                        <li>
                             <a href="frmNovoProduto.php">
                                 Gerenciar produtos
+                            </a>
+                        </li>
+                    <?php }?>
+
+                    <?php if (isset($_SESSION['tipo']) && $_SESSION['tipo'] === 'administrador') { ?>
+                        <li>
+                            <a href="frmListaCadastro.php">
+                                Gerenciar usuários
                             </a>
                         </li>
                     <?php }?>
@@ -207,6 +208,61 @@
         <section>
             <div id="promotions">
                 <h2>Promoções</h2>
+                
+                <div class="list-products">
+                    <?php if ($resultado && $resultado->num_rows > 0) { ?>
+
+                        <?php while ($produto = $resultado->fetch_assoc()) { ?>
+                            <div class="card-produto">
+
+                                <div class="imagem-produto">
+                                    <?php if (!empty($produto['caminho_imagem'])) { ?>
+                                        <img
+                                            src="<?= htmlspecialchars($produto['caminho_imagem']) ?>"
+                                            alt="<?= htmlspecialchars($produto['nome_produto']) ?>"
+                                        >
+                                    <?php } else { ?>
+                                        <div class="sem-imagem">Imagem indisponível</div>
+                                    <?php } ?>
+                                </div>
+
+                                <div class="info-produto">
+                                    <p class="categoria-produto">
+                                        <?= htmlspecialchars($produto['categoria_produto']) ?>
+                                    </p>
+
+                                    <h3>
+                                        <?= htmlspecialchars($produto['nome_produto']) ?>
+                                    </h3>
+
+                                    <p class="descricao-produto">
+                                        <?= htmlspecialchars($produto['descricao_produto']) ?>
+                                    </p>
+
+                                    <div class="precos-produto">
+                                        <?php if ($produto['preco_promocional_produto'] !== null) { ?>
+                                            <span class="preco-original">
+                                                R$ <?= number_format((float) $produto['preco_produto'], 2, ',', '.') ?>
+                                            </span>
+
+                                            <span class="preco-promocional">
+                                                R$ <?= number_format((float) $produto['preco_promocional_produto'], 2, ',', '.') ?>
+                                            </span>
+                                        <?php } else { ?>
+                                            <span class="preco-normal">
+                                                R$ <?= number_format((float) $produto['preco_produto'], 2, ',', '.') ?>
+                                            </span>
+                                        <?php } ?>
+                                    </div>
+                                </div>
+
+                            </div>
+                        <?php } ?>
+
+                    <?php } else { ?>
+                        <p class="nenhum-produto">Nenhum produto cadastrado no momento.</p>
+                    <?php } ?>
+                </div>
             </div>
         </section>
 

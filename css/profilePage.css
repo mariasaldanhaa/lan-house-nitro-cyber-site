@@ -334,6 +334,167 @@ footer {
     color: var(--cor-texto-titulos-secundarios);
 }
 
+/* ---------- tela de edição de perfil ---------- */
+.form-editar-perfil {
+    width: calc(100% - 32px);
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 32px;
+    background-color: var(--cor-secundaria-cards);
+    border: 1px solid var(--cor-secundaria-bordas);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: var(--cor-texto-titulos);
+    font-family: var(--fonte-principal);
+}
+
+body h1 {
+    margin-top: 20px;
+    color: var(--cor-texto-titulos);
+    font-family: var(--fonte-destaque);
+    text-align: center;
+}
+
+.form-editar-perfil label {
+    display: block;
+    margin: 18px 0 8px;
+    color: var(--cor-texto-titulos-secundarios);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-editar-perfil input[type="text"],
+.form-editar-perfil input[type="email"],
+.form-editar-perfil input[type="file"] {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    background-color: var(--cor-secundaria-fundo);
+    color: var(--cor-texto-titulos);
+    border: 1px solid var(--cor-secundaria-bordas);
+    border-radius: 6px;
+    font-family: var(--fonte-principal);
+    font-size: 14px;
+}
+
+.form-editar-perfil input:focus {
+    outline: none;
+    border-color: var(--cor-primaria-principal);
+    box-shadow: 0 0 0 2px rgba(35, 120, 212, 0.2);
+}
+
+.form-editar-perfil .foto-atual {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin: 12px 0;
+    object-fit: cover;
+    border: 2px solid var(--cor-primaria-principal);
+    border-radius: 10px;
+}
+
+.form-editar-perfil .botoes-formulario {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.form-editar-perfil button,
+.form-editar-perfil .btn-cancelar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--fonte-principal);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.form-editar-perfil button {
+    background-color: var(--cor-primaria-principal);
+    color: #FFFFFF;
+}
+
+.form-editar-perfil button:hover {
+    background-color: #1B63B0;
+    transform: translateY(-2px);
+}
+
+.form-editar-perfil .btn-cancelar {
+    background-color: #35445A;
+    color: #FFFFFF;
+}
+
+.form-editar-perfil .btn-cancelar:hover {
+    background-color: #465970;
+    transform: translateY(-2px);
+}
+
+/* ---------- cropper ---------- */
+
+#areaCropper {
+    display: none;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+#areaCropper.ativo {
+    display: block;
+}
+
+#previsaoImagem {
+    display: block;
+    max-width: 100%;
+    max-height: 450px;
+    margin: 0 auto;
+}
+
+#btnUpload {
+    display: none;
+    margin: 15px auto 0;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--cor-primaria-principal, #2378D4);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#btnUpload:hover {
+    filter: brightness(1.1);
+}
+
+#btnUpload:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.botoes-formulario a {
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background-color: #555;
+}
+
+.botoes-formulario a:hover {
+    background-color: #333;
+}
+
 /* ---------- responsividade ---------- */
 @media (max-width: 600px) {
     #header nav {
@@ -352,6 +513,28 @@ footer {
 
     .nav-links a {
         font-size: 0.7rem;
+    }
+
+    .form-editar-perfil {
+        padding: 22px 18px;
+    }
+
+    .form-editar-perfil .botoes-formulario {
+        flex-direction: column;
+    }
+
+    .form-editar-perfil button,
+    .form-editar-perfil .btn-cancelar {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #areaCropper {
+        max-width: 100%;
+    }
+
+    #previsaoImagem {
+        max-height: 300px;
     }
 }
 

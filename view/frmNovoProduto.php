@@ -17,6 +17,7 @@
     <link rel="icon" type="image/x-icon" href="../images/favicon.svg"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
 </head>
 <body>
     <!-- HEADER -->
@@ -192,15 +193,30 @@
                 <label for="imagem">Imagem do produto:</label>
                 <input
                     type="file"
-                    id="imagem"
-                    name="imagem"
+                    id="txtCaminhoImagem" 
+                    name="imagem" 
                     accept="image/*"
                     required
                 >
+
+                <div id="areaCropper">
+                    <img 
+                        id="previsaoImagem" 
+                        src="" 
+                        alt="Prévia para recorte"
+                    >
+
+                    <button type="button" id="btnUpload">
+                        APLICAR RECORTE
+                    </button>
+                </div>
 
                 <button type="submit">Cadastrar produto</button>
             </form>
         </div>
     </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+    <script src="../js/cropper.js"></script>
 </body>
 </html>

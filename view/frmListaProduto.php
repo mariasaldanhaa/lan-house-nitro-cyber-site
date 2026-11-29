@@ -89,9 +89,10 @@
                             <h2>LISTA DE PRODUTOS</h2>
 
                             <a href="frmNovoProduto.php" class="btn-adicionar">
-                                + Adicionar produto
+                                Adicionar produto
                             </a>
 
+                            <!-- TABELA -->
                             <table class="grid-cadastros">
                                 <thead>
                                     <tr>
@@ -104,9 +105,9 @@
                                     </tr>
                                 </thead>
 
+                                <!-- PRODUTOS -->
                                 <tbody>
                                     <?php if ($resultado && $resultado->num_rows > 0) { ?>
-
                                         <?php while ($produto = $resultado->fetch_assoc()) { ?>
                                             <tr>
                                                 <td>
@@ -141,21 +142,31 @@
                                                     <?= (int) $produto['estoque_produto'] ?>
                                                 </td>
 
+                                                <!-- ACOES -->
                                                 <td>
-                                                    <form
-                                                        method="POST"
-                                                        onsubmit="return confirm('Tem certeza que deseja excluir este produto no bd?');"
-                                                    >
-                                                        <input
-                                                            type="hidden"
-                                                            name="id_produto"
-                                                            value="<?= (int) $produto['id_produto'] ?>"
+                                                    <div class="acoes-botoes">
+                                                        <a
+                                                            href="frmEditarProduto.php?id_produto=<?= (int) $produto['id_produto'] ?>"
+                                                            class="btn-acao btn-editar"
                                                         >
+                                                            Editar
+                                                        </a>
 
-                                                        <button type="submit" name="excluir">
-                                                            Excluir
-                                                        </button>
-                                                    </form>
+                                                        <form
+                                                            method="POST"
+                                                            onsubmit="return confirm('Tem certeza que deseja excluir este produto?');"
+                                                        >
+                                                            <input
+                                                                type="hidden"
+                                                                name="id_produto"
+                                                                value="<?= (int) $produto['id_produto'] ?>"
+                                                            >
+
+                                                            <button type="submit" name="excluir" class="btn-acao btn-excluir">
+                                                                Excluir
+                                                            </button>
+                                                        </form>
+                                                    </div>
                                                 </td>
                                             </tr>
                                         <?php } ?>

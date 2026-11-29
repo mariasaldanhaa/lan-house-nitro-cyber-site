@@ -38,19 +38,29 @@
                         <td>' . $telefone . '</td>
                         <td class=acoes> 
                             <!-- BOTAO PARA EDITAR PERFIL -->
-                            <a href="editarPerfil.php" class="btn-acao btn-editar">
+                            <a href="editarPerfil.php?id=' . $id . '" 
+                                class="btn-acao btn-editar"
+                            >
                                 <i class="bi bi-pencil-square"></i>
                                 Editar perfil
                             </a>
                             
                             <!-- BOTAO PARA EXCLUIR CONTA -->
-                            <a 
-                                href="../model/excluirPerfil.php?id=' . $id . '"
-                                class="btn-acao btn-excluir"
-                                onclick="return confirm(\'Tem certeza que deseja excluir sua conta?\');"
+                            <form
+                                action="../model/excluirPerfil.php"
+                                method="POST"
+                                onsubmit="return confirm(\'Tem certeza que deseja excluir este cadastro?\');"
                             >
-                                <i class="bi bi-trash">Excluir perfil</i>
-                            </a>
+                                <input
+                                    type="hidden"
+                                    name="id"
+                                    value="' . $id . '"
+                                >
+
+                                <button type="submit" class="btn-acao btn-excluir">
+                                    <i class="bi bi-trash">Excluir perfil</i>
+                                </button>
+                            </form>
                         </td>
                     </tr>
                 ';

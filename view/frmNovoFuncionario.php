@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Novo Funcionário</title>
-    <link rel="stylesheet" href="../css/registerPage.css"/>
+    <link rel="stylesheet" href="../css/registerEmployee.css"/>
     <link rel="icon" type="image/x-icon" href="../images/favicon.svg"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -95,6 +95,10 @@
                         
                         <?php if (isset($_SESSION['tipo']) && $_SESSION['tipo'] === 'administrador') { ?>
                             <li>
+                                |
+                            </li>
+
+                            <li>
                                 <a href="frmListaCadastro.php">
                                     Lista de usuários
                                 </a>
@@ -137,12 +141,35 @@
                                         method="POST"
                                         enctype="multipart/form-data"
                                     >
-                                        
-                                    
                                         <div class="campos-cadastro">
                                             <div class="campo-cadastro">
                                                 <label for="txtNome">Nome:</label>
                                                 <input type="text" id="txtNome" name="txtNome" required>
+                                            </div>
+
+                                            <div class="campo-cadastro">
+                                                <label for="txtSenha">Senha:</label>
+                                                <input type="password" name="txtSenha" minlength="6" required>
+                                            </div>
+
+                                            <div class="campo-cadastro">
+                                                <label for="txtCidade">Cidade:</label>
+                                                <input type="text" name="txtCidade" required>
+                                            </div>
+
+                                            <div class="campo-cadastro">
+                                                <label for="txtEndereco">Endereço:</label>
+                                                <input type="text" name="txtEndereco" required>
+                                            </div>
+
+                                            <div class="campo-cadastro">
+                                                <label for="txtEmail">E-mail:</label>
+                                                <input type="email" name="txtEmail" required>
+                                            </div>
+
+                                            <div class="campo-cadastro">
+                                                <label for="txtTelefone">Telefone:</label>
+                                                <input type="text" name="txtTelefone" required>
                                             </div>
 
                                             <div class="campo-cadastro">

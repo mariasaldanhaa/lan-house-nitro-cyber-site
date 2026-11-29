@@ -275,6 +275,38 @@ body {
     color: white;
 }
 
+.btn-adicionar {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 12px 20px;
+
+    background-color: #2378D4;
+    color: #ffffff;
+    border: 2px solid #2378D4;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.btn-adicionar:hover {
+    background-color: #F5C542;
+    border-color: #F5C542;
+    color: #101A2B;
+    transform: translateY(-2px);
+}
+
+.btn-adicionar:focus-visible {
+    outline: 3px solid #F5C542;
+    outline-offset: 3px;
+}
+
 /* ---------- responsividade ---------- */
 @media (max-width: 700px) {
     body {

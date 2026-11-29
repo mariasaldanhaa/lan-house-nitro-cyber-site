@@ -87,20 +87,25 @@
                         </a>
                     </li>
 
-                    <li>
-                        |
-                    </li>
+                    <?php if(
+                        isset($_SESSION['tipo']) &&
+                        ($_SESSION['tipo'] === 'administrador' || $_SESSION['tipo'] === 'funcionario')
+                    ) {?>
+                        <li>
+                            |
+                        </li>
+
+                        <li>
+                            <a href="frmNovoProduto.php">
+                                Gerenciar produtos
+                            </a>
+                        </li>
+                    <?php }?>
 
                     <?php if (isset($_SESSION['tipo']) && $_SESSION['tipo'] === 'administrador') { ?>
                         <li>
                             <a href="frmListaCadastro.php">
                                 Gerenciar usuários
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="frmListaProduto.php">
-                                Gerenciar produtos
                             </a>
                         </li>
                     <?php }?>

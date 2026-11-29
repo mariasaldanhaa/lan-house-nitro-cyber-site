@@ -125,10 +125,10 @@ class clsCadastro extends clsComum{
 
             // altera o nome da foto se uma nova imagem foi enviada
             if ($novaFoto) {
-                $sql .= ", foto_cadastro = '" . $this->nome . ".jpg'"
+                $sql .= ", foto_cadastro = '" . $this->nome . ".jpg'";
             }
 
-            $sql .= "WHERE id_cadastro = " . $this->id . ";";
+            $sql .= " WHERE id_cadastro = " . $this->id . ";";
         }
 
         $conexao = new clsConexao();

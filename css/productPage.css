@@ -232,6 +232,49 @@ button[type="submit"]:hover {
     transform: translateY(-1px);
 }
 
+/* ---------- cropper ---------- */
+#areaCropper {
+    display: none;
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+#areaCropper.ativo {
+    display: block;
+}
+
+#previsaoImagem {
+    display: block;
+    max-width: 100%;
+    max-height: 450px;
+    margin: 0 auto;
+}
+
+#btnUpload {
+    display: none;
+    margin: 15px auto 0;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--cor-primaria-principal, #2378D4);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#btnUpload:hover {
+    filter: brightness(1.1);
+}
+
+#btnUpload:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 /* ---------- responsividade ---------- */
 @media (max-width: 600px) {
     #header nav {
