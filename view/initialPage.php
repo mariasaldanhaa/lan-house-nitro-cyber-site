@@ -212,6 +212,12 @@
                                     </div>
                                 </div>
 
+                                <a
+                                    class="link-detalhes"
+                                    href="frmDetalheProduto.php?id_produto=<?= (int) $produto['id_produto'] ?>"
+                                >
+                                    Ver detalhes
+                                </a>
                             </div>
                         <?php } ?>
 
