@@ -1,4 +1,14 @@
 <?php
+    session_start();
+
+    if (
+        !isset($_SESSION['tipo']) ||
+        $_SESSION['tipo'] !== 'administrador'
+    ) {
+        header("Location: initialPage.php");
+        exit;
+    }
+
     require_once("../model/clsCadastro.php");
     require_once("../controller/clsControlesHTML.php");
 ?>
