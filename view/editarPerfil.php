@@ -27,7 +27,9 @@
         $cadastro = $usuario->buscarPorId($id);
 
         // administrador só pode editar funcionários por esse caminho
-        if (!$cadastro || $cadastro['tipo'] !== 'funcionario') {
+        if (!$cadastro || 
+            !in_array($cadastro['tipo'], ['usuario', 'funcionario'], true)
+        ) {
             header("Location: frmListaFuncionario.php");
             exit;
         }

@@ -205,7 +205,10 @@
             <!-- BOTOES -->
             <div class="buttons">
                 <!-- BOTAO PARA EDITAR PERFIL -->
-                <a href="editarPerfil.php" class=" btn-perfil btn-editar">
+                <a 
+                    href="editarPerfil.php<?= isset($_GET['id']) ? '?id=' . (int) $_GET['id'] : '' ?>"
+                    class=" btn-perfil btn-editar"
+                >
                     <i class="bi bi-pencil-square"></i>
                     Editar perfil
                 </a>
