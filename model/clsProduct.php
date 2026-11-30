@@ -8,6 +8,8 @@
         private $categoria;
         private $estoque;
         private $precoPromocional;
+        private $promocaoCartao;
+        private $maxParcelas;
 
         public function getDescricao() {
             return $this->descricao;
@@ -49,6 +51,22 @@
             $this->precoPromocional = $valor;
         }
 
+        public function getPromocaoCartao() {
+            return $this->promocaoCartao;
+        }
+
+        public function setPromocaoCartao($valor) {
+            $this->promocaoCartao = $valor;
+        }
+
+        public function getMaxParcelas() {
+            return $this->maxParcelas;
+        }
+
+        public function setMaxParcelas($valor) {
+            $this->maxParcelas = $valor;
+        }
+
         public function salvar($caminhoImagem) {
             $conexao = new clsConexao();
             $mysqli = $conexao->getConexao();
@@ -62,8 +80,10 @@
                             preco_produto,
                             categoria_produto,
                             estoque_produto,
-                            preco_promocional_produto)
-                            VALUES (?, ?, ?, ?, ?, ?);";
+                            preco_promocional_produto,
+                            promocao_cartao,
+                            max_parcelas)
+                            VALUES (?, ?, ?, ?, ?, ?, ?, ?);";
                 
                 $stmtProduto = $mysqli->prepare($sqlProduto);
 
@@ -72,15 +92,19 @@
                 $precoPromocional = ($this->precoPromocional === null ||
                                     $this->precoPromocional === '') ? null
                                     : (float) $this->precoPromocional;
+                $promocaoCartao = (int) $this->promocaoCartao;
+                $maxParcelas = (int) $this->maxParcelas;
 
                 $stmtProduto->bind_param(
-                    "ssdsid",
+                    "ssdsidii",
                     $this->nome,
                     $this->descricao,
                     $preco,
                     $this->categoria,
                     $estoque,
-                    $precoPromocional
+                    $precoPromocional,
+                    $promocaoCartao,
+                    $maxParcelas
                 );
 
                 $stmtProduto->execute();
@@ -123,7 +147,9 @@
                         p.categoria_produto,
                         p.estoque_produto,
                         p.preco_promocional_produto,
-                        i.caminho_imagem
+                        i.caminho_imagem,
+                        p.promocao_cartao,
+                        p.max_parcelas
                     FROM tb_produto p
                     LEFT JOIN imagem_produto i
                         ON p.id_produto = i.id_produto
@@ -152,7 +178,9 @@
                         preco_produto = ?,
                         categoria_produto = ?,
                         estoque_produto = ?,
-                        preco_promocional_produto = ?
+                        preco_promocional_produto = ?,
+                        promocao_cartao = ?,
+                        max_parcelas = ?
                     WHERE id_produto = ?";
 
             $stmt = $mysqli->prepare($sql);
@@ -163,17 +191,20 @@
                                 $this->precoPromocional === '')
                 ? null
                 : (float) $this->precoPromocional;
-
             $idProduto = (int) $this->id;
+            $promocaoCartao = (int) $this->promocaoCartao;
+            $maxParcelas = (int) $this->maxParcelas;
 
             $stmt->bind_param(
-                "ssdsidi",
+                "ssdsidiii",
                 $this->nome,
                 $this->descricao,
                 $preco,
                 $this->categoria,
                 $estoque,
                 $precoPromocional,
+                $promocaoCartao,
+                $maxParcelas,
                 $idProduto
             );
 

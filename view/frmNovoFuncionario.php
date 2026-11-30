@@ -177,7 +177,7 @@
                                                 <input type="file" id="txtCaminhoImagem" name="txtFoto" accept="image/*" required>
                                             </div>
 
-                                            <div>
+                                            <div id="areaCropper" class="areaCropper">
                                                 <img 
                                                     id="previsaoImagem"
                                                 />

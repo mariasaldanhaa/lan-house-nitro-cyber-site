@@ -27,10 +27,22 @@
     $categoria = $_POST['categoria'];
     $estoque = (int) $_POST['estoque'];
     $precoPromocional = $_POST['preco_promocional'] ?? '';
+    $promocaoCartao = isset($_POST['promocao_cartao']) ? 1 : 0;
+    $maxParcelas = filter_input(INPUT_POST, 'max_parcelas', FILTER_VALIDATE_INT);
 
     // validando os preços
     if ($preco <= 0 || $estoque < 0) {
         exit('Informe um preço válido e um estoque igual ou maior que zero.');
+    }
+
+    // valida o máximo de parcelas
+    if ($maxParcelas === false || $maxParcelas === null || $maxParcelas < 1 || $maxParcelas > 12) {
+        exit('Informe um máximo de parcelas entre 1 e 12.');
+    }
+
+    // a promoção no cartão so pode ser marcada se houver preço promocional
+    if ($promocaoCartao && $precoPromocional === null) {
+        exit('Informe um preço promocional para aplicar a promoção no cartão.');
     }
 
     if ($precoPromocional !== '') {
@@ -99,6 +111,8 @@
     $produto->setPrecoPromocional($precoPromocional);
     $produto->setCategoria($categoria);
     $produto->setEstoque($estoque);
+    $produto->setPromocaoCartao($promocaoCartao);
+    $produto->setMaxParcelas($maxParcelas);
 
     // salva o produto e o caminho da imagem no banco
     if ($produto->salvar($caminhoImagem)) {

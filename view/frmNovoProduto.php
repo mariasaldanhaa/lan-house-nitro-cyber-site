@@ -129,6 +129,7 @@
                     type="text"
                     id="nome"
                     name="nome"
+                    placeholder="Ex.: Headset gamer sem fio"
                     required
                 />
 
@@ -137,6 +138,7 @@
                 <textarea
                     id="descricao"
                     name="descricao"
+                    placeholder="Ex.: Microfone removível, almofadas macias"
                     required
                 ></textarea>
 
@@ -148,6 +150,7 @@
                     name="preco"
                     min="0"
                     step="0.01"
+                    placeholder="0,00"
                     required
                 />
 
@@ -158,8 +161,37 @@
                     id="preco_promocional"
                     name="preco_promocional"
                     min="0"
+                    placeholder="Deixe vazio se não houver promoção"
                     step="0.01"
                 />
+
+                <!-- PROMOÇÃO NO CARTÃO -->
+                 <div class="campo-checkbox">
+                    <input
+                        type="checkbox"
+                        id="promocao_cartao"
+                        name="promocao_cartao"
+                        value="1"
+                    >
+                    <label for="promocao_cartao">
+                        Aplicar preço promocional no cartão
+                    </label>
+                </div>
+
+                <!-- QTD DE PARCELAS NO CARTÃO -->
+                <div class="campo">
+                    <label for="max_parcelas">Máximo de parcelas no cartão:</label>
+                    <input
+                        type="number"
+                        id="max_parcelas"
+                        name="max_parcelas"
+                        min="1"
+                        max="12"
+                        value="1"
+                        required
+                    >
+                </div>
+
                 <!-- CATEGORIA -->
                 <label for="categoria">Categoria:</label>
                 <select 
@@ -186,6 +218,7 @@
                     id="estoque"
                     name="estoque"
                     min="0"
+                    placeholder="Ex.: 10"
                     required
                 >
 

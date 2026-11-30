@@ -65,6 +65,7 @@
             id="nome"
             name="nome_produto"
             value="<?= htmlspecialchars($dadosProduto['nome_produto'] ?? '') ?>"
+            placeholder="Ex.: Headset gamer sem fio"
             required
         />
 
@@ -73,6 +74,7 @@
         <textarea
             id="descricao"
             name="descricao_produto"
+            placeholder="Ex.: Microfone removível, almofadas macias"
             required
         ><?= htmlspecialchars($dadosProduto['descricao_produto'] ?? '') ?></textarea>
 
@@ -84,6 +86,7 @@
             name="preco_produto"
             min="0"
             step="0.01"
+            placeholder="0,00"
             value="<?= htmlspecialchars($dadosProduto['preco_produto'] ?? '') ?>"
             required
         />
@@ -96,8 +99,37 @@
             name="preco_promocional_produto"
             min="0"
             step="0.01"
+            placeholder="Deixe vazio se não houver promoção"
             value="<?= htmlspecialchars($dadosProduto['preco_promocional_produto'] ?? '') ?>"
         />
+
+        <!-- PROMOÇÃO NO CARTÃO -->
+        <div class="campo-checkbox">
+            <input
+                type="checkbox"
+                id="promocao_cartao"
+                name="promocao_cartao"
+                value="<?= (int) ($dadosProduto['promocao_cartao'] ?? 0) ===  1 ? 'checked' : '' ?>"
+            >
+            <label for="promocao_cartao">
+                Aplicar preço promocional no cartão
+            </label>
+        </div>
+
+        <!-- QTD DE PARCELAS NO CARTÃO -->
+        <div class="campo">
+            <label for="max_parcelas">Máximo de parcelas no cartão:</label>
+            <input
+                type="number"
+                id="max_parcelas"
+                name="max_parcelas"
+                min="1"
+                max="12"
+                value="<?= htmlspecialchars((string) ($dadosProduto['max_parcelas'] ?? '')) ?>"
+                required
+            >
+        </div>
+
         <!-- CATEGORIA -->
         <label for="categoria">Categoria:</label>
         <select 
@@ -160,6 +192,7 @@
             id="estoque"
             name="estoque_produto"
             min="0"
+            placeholder="Ex.: 10"
             value="<?= htmlspecialchars($dadosProduto['estoque_produto'] ?? '') ?>"
             required
         >

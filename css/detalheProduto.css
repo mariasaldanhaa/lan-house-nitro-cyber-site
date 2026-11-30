@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
     --cor-primaria-principal: #2378D4;
@@ -9,6 +9,8 @@
 
     --cor-texto-titulos: #FFFFFF;
     --cor-texto-titulos-secundarios: #A5B1C2;
+
+    --cor-preco-promocional: #FF4D4F;
 
     --fonte-principal: 'Poppins', sans-serif;
     --fonte-destaque: 'Orbitron', sans-serif;
@@ -28,9 +30,9 @@ body {
 }
 
 main.detalhe-produto {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 40px 20px;
+    padding: 40px 24px;
 }
 
 /* ---------- header ---------- */
@@ -119,81 +121,133 @@ main.detalhe-produto {
     border-bottom-color: var(--cor-primaria-destaque);
 }
 
-/* ---------- conteúdo da página de detalhes ---------- */
+/* ---------- detalhe do produto ---------- */
 .pagina-detalhe-produto main {
     width: 100%;
-    max-width: 1100px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
-.pagina-detalhe-produto .produto-conteudo {
+.produto-conteudo {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 36px;
-    padding: 32px;
-    background-color: var(--cor-secundaria-cards);
-    border-top: 3px solid var(--cor-primaria-principal);
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
 }
 
-.pagina-detalhe-produto .produto-imagem {
+.produto-imagem {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 320px;
-    background-color: var(--cor-secundaria-fundo);
+    min-height: 420px;
+    padding: 24px;
+    background-color: #fff;
     border-radius: 8px;
     overflow: hidden;
 }
 
-.pagina-detalhe-produto .produto-imagem img {
+.produto-imagem img {
     display: block;
     width: 100%;
-    max-height: 500px;
+    max-height: 560px;
     object-fit: contain;
 }
 
-.pagina-detalhe-produto .produto-informacoes .categoria {
-    color: var(--cor-texto-titulos-secundarios);
-    font-size: 0.9rem;
+.produto-imagem p {
+    color: #7a8699;
 }
 
-.pagina-detalhe-produto .produto-informacoes h1 {
-    margin: 12px 0 20px;
-    font-family: var(--fonte-destaque);
-    font-size: clamp(1.4rem, 3vw, 2rem);
-    overflow-wrap: anywhere;
-}
-
-.pagina-detalhe-produto .descricao {
-    color: var(--cor-texto-titulos-secundarios);
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-.pagina-detalhe-produto .precos {
+.produto-informacoes {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin-top: 24px;
 }
 
-.pagina-detalhe-produto .preco-original {
+.produto-informacoes .categoria {
+    order: 1;
+    font-size: 0.9rem;
     color: var(--cor-texto-titulos-secundarios);
+}
+
+.produto-informacoes h1 {
+    order: 2;
+    margin: 12px 0 28px;
+    font-family: var(--fonte-principal);
+    font-weight: 300;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.produto-informacoes .precos {
+    order: 3;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+}
+
+.produto-informacoes .parcelamento {
+    order: 3.5;
+}
+
+.produto-informacoes .preco-original {
+    color: #8a94a3;
+    font-size: 1.1rem;
     text-decoration: line-through;
 }
 
-.pagina-detalhe-produto .preco-promocional,
-.pagina-detalhe-produto .preco-normal {
-    color: var(--cor-primaria-destaque);
-    font-size: 1.6rem;
-    font-weight: 700;
+.produto-informacoes .preco-promocional {
+    color: var(--cor-preco-promocional);
+    font-size: 1.5rem;
+    font-weight: 500;
 }
 
-.pagina-detalhe-produto .estoque {
-    margin-top: 18px;
+.produto-informacoes .preco-normal {
+    color: var(--cor-texto-titulos);
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.produto-informacoes .descricao {
+    order: 4;
+    margin-top: 28px;
+    color: #e6ebf2;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.produto-informacoes .estoque {
+    order: 5;
+    margin-top: 20px;
+    font-size: 0.9rem;
     color: var(--cor-texto-titulos-secundarios);
+}
+
+/* botao do whats */
+.btn-whatsapp {
+    order: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 16px 24px;
+    background-color: #25D366;
+    color: #0B1220;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: filter 0.2s ease;
+}
+
+.btn-whatsapp:hover {
+    filter: brightness(1.1);
+}
+
+.btn-whatsapp i {
+    font-size: 1.3rem;
 }
 
 /* ---------- footer ---------- */
@@ -297,9 +351,15 @@ footer {
     color: var(--cor-texto-titulos-secundarios);
 }
 
-/* ---------- produtos ---------- */
+/* ---------- titulos das secoes ---------- */
+#products {
+    max-width: 1200px;
+    margin: 0 5px;
+    padding: 0 5px;
+}
+
 #products h2 {
-    margin-top: 30px;
+    margin-top: 40px;
     text-transform: uppercase;
     font-size: 2.2rem;
     font-family: var(--fonte-destaque);
@@ -309,113 +369,150 @@ footer {
     padding-left: 12px;
 }
 
-/* ---------- promocoes ---------- */
-#promotions h2 {
-    margin-top: 30px;
-    text-transform: uppercase;
-    font-size: 2.2rem;
-    font-family: var(--fonte-destaque);
-    color: var(--cor-texto-titulos);
-    letter-spacing: 2px;
-    border-left: 5px solid var(--cor-primaria-destaque);
-    padding-left: 12px;
-}
-
-/* ---------- produtos ---------- */
+/* ---------- cards ---------- */
 .list-products {
     display: grid;
-    grid-template-columns: repeat(auto-fit, 200px);
-    gap: 16px;
-    justify-content: start;
-    margin-top: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 32px 20px;
+    margin-top: 28px;
 }
 
 .card-produto {
-    background-color: var(--cor-secundaria-cards);
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-    transition: transform 0.2s ease;
-}
-
-.card-produto:hover {
-    transform: translateY(-5px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
 .imagem-produto {
-    width: 100%;
-    height: 150px;
-    background-color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
+    aspect-ratio: 4 / 5;
+    padding: 16px;
+    background-color: #fff;
+    border-radius: 6px;
+    overflow: hidden;
 }
 
 .imagem-produto img {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.card-produto:hover .imagem-produto img {
+    transform: scale(1.04);
+}
+
+.sem-imagem {
+    color: #7a8699;
+    font-size: 0.85rem;
+    text-align: center;
 }
 
 .info-produto {
-    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 14px;
 }
 
-.categoria-produto {
-    color: #aaa;
-    font-size: 12px;
-    margin-bottom: 8px;
+.categoria-produto,
+.descricao-produto {
+    display: none;
 }
 
 .info-produto h3 {
-    margin-bottom: 10px;
+    font-size: 0.95rem;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: color 0.2s ease;
 }
 
-.descricao-produto {
-    color: #ccc;
-    font-size: 14px;
+.card-produto:hover .info-produto h3 {
+    color: var(--cor-primaria-destaque);
 }
 
 .precos-produto {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 16px;
+    gap: 2px 8px;
 }
 
-.preco-original {
-    color: #aaa;
-    font-size: 14px;
+.card-produto .preco-original {
+    color: #8a94a3;
+    font-size: 0.85rem;
     text-decoration: line-through;
 }
 
-.preco-promocional,
-.preco-normal {
-    color: #ffd447;
-    font-size: 20px;
-    font-weight: bold;
+.card-produto .preco-promocional {
+    color: var(--cor-preco-promocional);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.card-produto .preco-normal {
+    color: var(--cor-texto-titulos);
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.parcelamento {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--cor-texto-titulos-secundarios);
+    font-size: 0.85rem;
+}
+
+.promocao-cartao {
+    display: none;
 }
 
 .nenhum-produto {
-    color: #ccc;
+    color: var(--cor-texto-titulos-secundarios);
     text-align: center;
     grid-column: 1 / -1;
+    padding: 40px 0;
 }
 
-.link-detalhes {
-    display: inline-block;
-    padding: 8px 16px;
-    background-color: var(--cor-primaria-principal);
-    color: var(--cor-texto-titulos);
+.card-produto {
+    color: inherit;
     text-decoration: none;
-    border-radius: 6px;
-    font-size: 14px;
-    transition: background-color 0.2s;
 }
 
-.link-detalhes:hover {
-    background-color: #1b5fa8;
+.card-produto:focus-visible {
+    outline: 2px solid var(--cor-primaria-destaque);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+/* ---------- icones ---------- */
+.produto-informacoes .categoria i {
+    margin-right: 6px;
+    color: var(--cor-primaria-destaque);
+}
+
+.estoque i,
+.parcelamento i {
+    margin-right: 6px;
+}
+
+.estoque-ok i {
+    color: #5ED39A;
+}
+
+.estoque-esgotado i {
+    color: var(--cor-preco-promocional);
+}
+
+.sem-imagem i {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 2rem;
 }
 
 /* ---------- responsividade ---------- */
@@ -437,6 +534,23 @@ footer {
     .nav-links a {
         font-size: 0.7rem;
     }
+
+    #products {
+        padding: 0 12px;
+    }
+
+    #products h2 {
+        font-size: 1.5rem;
+    }
+
+    .list-products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 12px;
+    }
+
+    .imagem-produto {
+        padding: 10px;
+    }
 }
 
 @media (max-width: 800px) {
@@ -457,13 +571,25 @@ footer {
 }
 
 @media (max-width: 700px) {
-    .pagina-detalhe-produto .produto-conteudo {
+    .produto-conteudo {
         grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 20px;
+        gap: 28px;
     }
 
-    .pagina-detalhe-produto .produto-imagem {
-        min-height: 220px;
+    .produto-imagem {
+        min-height: 260px;
+        padding: 16px;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .imagem-produto img {
+        transition: none;
+    }
+
+    .card-produto:hover .imagem-produto img {
+        transform: none;
+    }
+}
+
+/* NAOO AGUENTO MAISS MEXER NO CSS!!!!!!!!!!!*/

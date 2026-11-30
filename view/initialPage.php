@@ -9,11 +9,12 @@
     $sql = "SELECT
                 p.id_produto,
                 p.nome_produto,
-                p.descricao_produto,
                 p.preco_produto,
                 p.preco_promocional_produto,
                 p.categoria_produto,
                 p.estoque_produto,
+                p.promocao_cartao,
+                p.max_parcelas,
                 i.caminho_imagem
             FROM tb_produto p
             LEFT JOIN imagem_produto i
@@ -25,11 +26,12 @@
     $sqlPromocoes = "SELECT
                     p.id_produto,
                     p.nome_produto,
-                    p.descricao_produto,
                     p.preco_produto,
                     p.preco_promocional_produto,
                     p.categoria_produto,
                     p.estoque_produto,
+                    p.promocao_cartao,
+                    p.max_parcelas,
                     i.caminho_imagem
                 FROM tb_produto p
                 LEFT JOIN imagem_produto i
@@ -72,7 +74,7 @@
                                 <a href="profilePage.php">
                                     <?= htmlspecialchars($_SESSION['nome']) ?>
                                 </a>
-                            <li>
+                            </li>
                             <li>
                                 <a href="../model/clsLogout.php">
                                     Sair
@@ -167,9 +169,11 @@
                 <!-- PRODUTOS -->
                 <div class="list-products">
                     <?php if ($resultado && $resultado->num_rows > 0) { ?>
-
                         <?php while ($produto = $resultado->fetch_assoc()) { ?>
-                            <div class="card-produto">
+                            <a 
+                                class="card-produto"
+                                href="frmdetalheProduto.php?id_produto=<?= (int) $produto['id_produto']?>"
+                            >
 
                                 <div class="imagem-produto">
                                     <?php if (!empty($produto['caminho_imagem'])) { ?>
@@ -178,7 +182,10 @@
                                             alt="<?= htmlspecialchars($produto['nome_produto']) ?>"
                                         >
                                     <?php } else { ?>
-                                        <div class="sem-imagem">Imagem indisponível</div>
+                                        <div class="sem-imagem">
+                                            <i class="fa-regular fa-image"></i>
+                                            Imagem indisponível
+                                        </div>
                                     <?php } ?>
                                 </div>
 
@@ -211,14 +218,7 @@
                                         <?php } ?>
                                     </div>
                                 </div>
-
-                                <a
-                                    class="link-detalhes"
-                                    href="frmDetalheProduto.php?id_produto=<?= (int) $produto['id_produto'] ?>"
-                                >
-                                    Ver detalhes
-                                </a>
-                            </div>
+                            </a>
                         <?php } ?>
 
                     <?php } else { ?>
@@ -235,9 +235,11 @@
                 
                 <div class="list-products">
                     <?php if ($resultadoPromocoes && $resultadoPromocoes->num_rows > 0) { ?>
-
                         <?php while ($produto = $resultadoPromocoes->fetch_assoc()) { ?>
-                            <div class="card-produto">
+                            <a 
+                                class="card-produto"
+                                href="frmdetalheProduto.php?id_produto=<?= (int) $produto['id_produto']?>"
+                            >
 
                                 <div class="imagem-produto">
                                     <?php if (!empty($produto['caminho_imagem'])) { ?>
@@ -246,7 +248,10 @@
                                             alt="<?= htmlspecialchars($produto['nome_produto']) ?>"
                                         >
                                     <?php } else { ?>
-                                        <div class="sem-imagem">Imagem indisponível</div>
+                                        <div class="sem-imagem">
+                                            <i class="fa-regular fa-image"></i>
+                                            Imagem indisponível
+                                        </div>
                                     <?php } ?>
                                 </div>
 
@@ -258,10 +263,6 @@
                                     <h3>
                                         <?= htmlspecialchars($produto['nome_produto']) ?>
                                     </h3>
-
-                                    <p class="descricao-produto">
-                                        <?= htmlspecialchars($produto['descricao_produto']) ?>
-                                    </p>
 
                                     <div class="precos-produto">
                                         <?php if ($produto['preco_promocional_produto'] !== null) { ?>
@@ -277,10 +278,25 @@
                                                 R$ <?= number_format((float) $produto['preco_produto'], 2, ',', '.') ?>
                                             </span>
                                         <?php } ?>
+
+                                        <?php if ((int) $produto['max_parcelas'] > 1) { ?>
+                                            <?php
+                                                $precoCartao = (
+                                                    (int) $produto['promocao_cartao'] === 1 &&
+                                                    $produto['preco_promocional_produto'] !== null
+                                                ) ? $produto['preco_promocional_produto'] : $produto['preco_produto'];
+
+                                                $valorParcela = $precoCartao / (int) $produto['max_parcelas'];
+                                            ?>
+                                            <p class="parcelamento">
+                                                <i class="fa-solid fa-credit-card"></i>
+                                                ou <?= (int) $produto['max_parcelas'] ?>x de
+                                                R$ <?= number_format((float) $produto['preco_produto'] > 0 ? $valorParcela : 0, 2, ',', '.') ?>
+                                            </p>
+                                        <?php } ?>
                                     </div>
                                 </div>
-
-                            </div>
+                            </a>
                         <?php } ?>
 
                     <?php } else { ?>

@@ -74,6 +74,7 @@
             type="text"
             id="txtNome"
             name="txtNome"
+            placeholder="Ex.: Maria Eduarda Saldanha Alves"
             value="<?= htmlspecialchars($cadastro['nome_cadastro'], ENT_QUOTES, 'UTF-8') ?>"
             required
         >
@@ -84,6 +85,7 @@
             type="email"
             id="txtEmail"
             name="txtEmail"
+            placeholder="Ex.: maria@email.com"
             value="<?= htmlspecialchars($cadastro['email_cadastro'], ENT_QUOTES, 'UTF-8') ?>"
             required
         >
@@ -94,6 +96,7 @@
             type="text"
             id="txtCidade"
             name="txtCidade"
+            placeholder="Ex.: Bambuí"
             value="<?= htmlspecialchars($cadastro['cidade_cadastro'], ENT_QUOTES, 'UTF-8') ?>"
             required
         >
@@ -104,6 +107,7 @@
             type="text"
             id="txtEndereco"
             name="txtEndereco"
+            placeholder="Rua, número e bairro"
             value="<?= htmlspecialchars($cadastro['endereco_cadastro'], ENT_QUOTES, 'UTF-8') ?>"
             required
         >
@@ -114,8 +118,28 @@
             type="text"
             id="txtTelefone"
             name="txtTelefone"
+            placeholder="(00) 00000-0000"
             value="<?= htmlspecialchars($cadastro['telefone_cadastro'], ENT_QUOTES, 'UTF-8') ?>"
             required
+        >
+
+        <!-- NOVA SENHA -->
+        <label for="txtSenha">Nova senha (opcional):</label>
+        <input
+            type="password"
+            id="txtSenha"
+            name="txtSenha"
+            minlength="6"
+            placeholder="Deixe em branco para manter a senha atual"
+        >
+
+        <label for="txtConfirmarSenha">Confirmar nova senha:</label>
+        <input
+            type="password"
+            id="txtConfirmarSenha"
+            name="txtConfirmarSenha"
+            minlength="6"
+            placeholder="Digite novamente a nova senha"
         >
 
         <!-- FOTO -->
