@@ -96,7 +96,7 @@
                     |
                 </li>
 
-                <?php if (isset($_SESSION['tipo']) && $_SESSION['tipo'] === 'administrador') { ?>
+                <?php if (isset($_SESSION['tipo']) && in_array($_SESSION['tipo'], ['administrador', 'funcionario'], true)) { ?>
                     <li>
                         <a href="frmListaCadastro.php">
                             Gerenciar usuários

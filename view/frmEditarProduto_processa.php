@@ -29,6 +29,10 @@
     $produto->setCategoria($_POST['categoria_produto']);
     $produto->setEstoque($_POST['estoque_produto']);
     $produto->setPrecoPromocional($_POST['preco_promocional_produto'] ?? null);
+    $promocaoCartao = isset($_POST['promocao_cartao']) ? 1 : 0;
+    $maxParcelas = filter_input(INPUT_POST, 'max_parcelas', FILTER_VALIDATE_INT);
+    $produto->setPromocaoCartao($promocaoCartao);
+    $produto->setMaxParcelas($maxParcelas);
 
     if (!$produto->atualizar()) {
         $_SESSION['mensagemCadastro'] = "Erro ao atualizar o produto!";

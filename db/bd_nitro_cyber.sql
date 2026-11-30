@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 28/11/2026 às 10:06
+-- Tempo de geração: 30/11/2026 às 04:14
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.0.30
 
@@ -38,8 +38,9 @@ CREATE TABLE `imagem_produto` (
 --
 
 INSERT INTO `imagem_produto` (`id_imagem`, `id_produto`, `caminho_imagem`) VALUES
-(1, 1, 'img/produto_6b0a8682267ea4.55555996.jpg'),
-(2, 2, 'img/produto_6b0a893dcde8a4.11404200.jpg');
+(4, 4, 'img/produto_6b0ca001e4fca2.69862005.png'),
+(5, 5, 'img/produto_6b0cc546d31135.06565299.png'),
+(7, 7, 'img/produto_6b0ce52e7be8a3.11104312.png');
 
 -- --------------------------------------------------------
 
@@ -64,7 +65,10 @@ CREATE TABLE `tb_cadastro` (
 --
 
 INSERT INTO `tb_cadastro` (`id_cadastro`, `foto_cadastro`, `nome_cadastro`, `senha_cadastro`, `cidade_cadastro`, `endereco_cadastro`, `email_cadastro`, `telefone_cadastro`, `tipo`) VALUES
-(9, 'Nitro.jpg', 'Nitro', '$2y$10$fr6fo9YxSZxflaMKo7gcBe6Q6giZRwjyg2UCN66FAY31igYJ3HVWW', 'Bambuí', 'Rua José', 'mariasaldanha124@gmail.com', '(99) 99999-9999', 'administrador');
+(9, 'Carlos Eduardo Alves.jpg', 'Carlos Eduardo Alves', '$2y$10$fr6fo9YxSZxflaMKo7gcBe6Q6giZRwjyg2UCN66FAY31igYJ3HVWW', 'Campo Belo', 'R. Tiradentes, 338 - Centro', 'atendimentonitrocb2@gmail.com', '(35) 99216-0020', 'administrador'),
+(21, 'Luciana Saldanha Alves.jpg', 'Luciana Saldanha Alves', '$2y$10$rU6U1qdpVes5PwKquaodmO7raf0U/r4dZ/dAKA0edNeRPmLJ6SZ0S', 'Campo Belo', 'Rua Fulano de Tal, 45', 'luciana@gmail.com', '(99) 99999-9999', 'funcionario'),
+(22, 'Maria Eduarda Saldanha Alves.jpg', 'Maria Eduarda Saldanha Alves', '$2y$10$1YPAfECKa51qVdbVZRMMeu66Iir5K1eJkYvCVdm8bAK85QZ413cw.', 'Bambuí', 'Rua Tal Tal, 60', 'maria@gmail.com', '35999888776', 'funcionario'),
+(23, 'Gabriel Lucas Almeida Moreira.jpg', 'Gabriel Lucas Almeida Moreira', '$2y$10$Qdb1HY3bWxvIyTCiyXNH8en.4p3aDpusDaBZo9SNsVEhKV4dJ9NoS', 'Bambuí', 'Rua José, 34', 'gabriel@gmail.com', '(99) 99999-0000', 'usuario');
 
 -- --------------------------------------------------------
 
@@ -79,16 +83,19 @@ CREATE TABLE `tb_produto` (
   `preco_produto` decimal(10,2) NOT NULL,
   `categoria_produto` varchar(50) NOT NULL,
   `estoque_produto` int(11) NOT NULL,
-  `preco_promocional_produto` decimal(10,2) DEFAULT NULL
+  `preco_promocional_produto` decimal(10,2) DEFAULT NULL,
+  `promocao_cartao` tinyint(1) NOT NULL DEFAULT 0,
+  `max_parcelas` tinyint(3) UNSIGNED NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Despejando dados para a tabela `tb_produto`
 --
 
-INSERT INTO `tb_produto` (`id_produto`, `nome_produto`, `descricao_produto`, `preco_produto`, `categoria_produto`, `estoque_produto`, `preco_promocional_produto`) VALUES
-(1, 'Mouse Gamer', 'Mouse USB para teste', 100.00, 'Periféricos', 5, 50.00),
-(2, 'Teclado Gamer', 'sd', 50.00, 'Periféricos', 6, NULL);
+INSERT INTO `tb_produto` (`id_produto`, `nome_produto`, `descricao_produto`, `preco_produto`, `categoria_produto`, `estoque_produto`, `preco_promocional_produto`, `promocao_cartao`, `max_parcelas`) VALUES
+(4, 'Headset gamer sem fio', 'Som surround 7.1 e microfone removível.', 459.00, 'Áudio', 10, 321.00, 0, 0),
+(5, 'Mouse Gamer', 'Mouse gamer sem fio.', 90.00, 'Periféricos', 2, NULL, 0, 0),
+(7, 'Teclado Gamer Nitro K1', 'Teclado gamer com teclas responsivas, conexão USB e iluminação RGB, ideal para jogos e uso diário.', 189.00, 'Periféricos', 12, 159.00, 1, 3);
 
 --
 -- Índices para tabelas despejadas
@@ -121,19 +128,19 @@ ALTER TABLE `tb_produto`
 -- AUTO_INCREMENT de tabela `imagem_produto`
 --
 ALTER TABLE `imagem_produto`
-  MODIFY `id_imagem` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_imagem` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de tabela `tb_cadastro`
 --
 ALTER TABLE `tb_cadastro`
-  MODIFY `id_cadastro` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `id_cadastro` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT de tabela `tb_produto`
 --
 ALTER TABLE `tb_produto`
-  MODIFY `id_produto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id_produto` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- Restrições para tabelas despejadas
