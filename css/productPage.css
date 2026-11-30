@@ -184,10 +184,104 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(35, 120, 212, 0.2);
 }
 
-/* a lista aberta do select usa esse fundo */
+input::placeholder,
+textarea::placeholder {
+    color: var(--cor-texto-titulos-secundarios);
+    opacity: 0.6;
+}
+
 select option {
     background-color: var(--cor-secundaria-cards);
     color: var(--cor-texto-titulos);
+}
+
+/* ---------- promocao no cartao ---------- */
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+    padding: 0 14px;
+    background-color: var(--cor-secundaria-fundo);
+    border: 1px solid var(--cor-borda-campos);
+    border-radius: 8px;
+    transition: border-color 0.2s;
+}
+
+.campo-checkbox:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.campo-checkbox:has(input:checked) {
+    border-color: var(--cor-primaria-destaque);
+}
+
+.campo-checkbox input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    display: grid;
+    place-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    background-color: transparent;
+    border: 2px solid var(--cor-texto-titulos-secundarios);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.campo-checkbox input[type="checkbox"]::after {
+    content: "";
+    width: 10px;
+    height: 5px;
+    margin-top: -2px;
+    border-left: 2px solid var(--cor-secundaria-fundo);
+    border-bottom: 2px solid var(--cor-secundaria-fundo);
+    transform: rotate(-45deg) scale(0);
+    transition: transform 0.15s ease;
+}
+
+.campo-checkbox input[type="checkbox"]:checked {
+    background-color: var(--cor-primaria-destaque);
+    border-color: var(--cor-primaria-destaque);
+}
+
+.campo-checkbox input[type="checkbox"]:checked::after {
+    transform: rotate(-45deg) scale(1);
+}
+
+.campo-checkbox input[type="checkbox"]:focus {
+    box-shadow: none;
+}
+
+.campo-checkbox input[type="checkbox"]:focus-visible {
+    box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.3);
+}
+
+.campo-checkbox label {
+    flex: 1;
+    margin-top: 0;
+    padding: 14px 0;
+    cursor: pointer;
+}
+
+/* ---------- qtd de parcelas ---------- */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.campo input[type="number"] {
+    max-width: 140px;
+}
+
+.campo::after {
+    content: "1 = sem parcelamento, até 12x";
+    color: var(--cor-texto-titulos-secundarios);
+    font-size: 0.8rem;
 }
 
 /* ---------- campo de imagem ---------- */

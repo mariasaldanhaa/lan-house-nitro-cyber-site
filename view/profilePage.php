@@ -7,11 +7,43 @@
         exit;
     }
 
-    $usuario = (new clsUsuario())->buscarPorId($_SESSION['id']);
+    $objUsuario = new clsUsuario();
 
-    if (!$usuario) {
-        header("Location: initialPage.php");
-        exit;
+    if (isset($_GET['id'])) {
+        // somente o administrador pode visualizar outro cadastro
+        if (
+            !isset($_SESSION['tipo']) ||
+            $_SESSION['tipo'] !== 'administrador'
+        ) {
+            header("Location: profilePage.php");
+            exit;
+        }
+
+        $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+        if (!$id) {
+            header("Location: frmListaCadastro.php");
+            exit;
+        }
+
+        $usuario = $objUsuario->buscarPorId($id);
+
+        // permite visualizar usuários e funcionarios
+        if (
+            !$usuario ||
+            !in_array($usuario['tipo'], ['usuario', 'funcionario'], true)
+        ) {
+            header("Location: frmListaCadastro.php");
+            exit;
+        }
+    } else {
+        // sem ID na URL, mostra o proprio perfil
+        $usuario = $objUsuario->buscarPorId($_SESSION['id']);
+
+        if (!$usuario) {
+            header("Location: initialPage.php");
+            exit;
+        }
     }
 ?>
 
@@ -173,7 +205,10 @@
             <!-- BOTOES -->
             <div class="buttons">
                 <!-- BOTAO PARA EDITAR PERFIL -->
-                <a href="editarPerfil.php" class=" btn-perfil btn-editar">
+                <a 
+                    href="editarPerfil.php<?= isset($_GET['id']) ? '?id=' . (int) $_GET['id'] : '' ?>"
+                    class=" btn-perfil btn-editar"
+                >
                     <i class="bi bi-pencil-square"></i>
                     Editar perfil
                 </a>

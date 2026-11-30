@@ -11,7 +11,7 @@
     if (isset($_POST['btnEnviar'])) {
         $cadastro = new clsCadastro();
         $cadastro->setNome(trim($_POST['txtNome']));
-        $cadastro->setSenha(bin2hex(random_bytes(16)));
+        $cadastro->setSenha($_POST['txtSenha']);
         $cadastro->setCidade($_POST['txtCidade']);
         $cadastro->setEndereco($_POST['txtEndereco']);
         $cadastro->setEmail($_POST['txtEmail']);

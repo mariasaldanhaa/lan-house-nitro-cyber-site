@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css">
+    <script src="../js/visualizarSenha.js"></script>
 </head>
     <body>
         <div class="container">
@@ -144,40 +145,85 @@
                                         <div class="campos-cadastro">
                                             <div class="campo-cadastro">
                                                 <label for="txtNome">Nome:</label>
-                                                <input type="text" id="txtNome" name="txtNome" required>
+                                                <input 
+                                                    type="text" 
+                                                    id="txtNome" 
+                                                    name="txtNome" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtSenha">Senha:</label>
-                                                <input type="password" name="txtSenha" minlength="6" required>
+
+                                                <div class="campo-senha">
+                                                    <input 
+                                                        type="password"
+                                                        id="txtSenha"
+                                                        name="txtSenha" 
+                                                        minlength="6" 
+                                                        required
+                                                    >
+
+                                                    <button
+                                                        type="button"
+                                                        class="btn-visualizar-senha"
+                                                        onclick="visualizarSenha('txtSenha', this)"
+                                                        aria-label="Mostrar senha"
+                                                    >
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
+                                                </div>
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtCidade">Cidade:</label>
-                                                <input type="text" name="txtCidade" required>
+                                                <input 
+                                                    type="text" 
+                                                    name="txtCidade" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtEndereco">Endereço:</label>
-                                                <input type="text" name="txtEndereco" required>
+                                                <input 
+                                                    type="text" 
+                                                    name="txtEndereco" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtEmail">E-mail:</label>
-                                                <input type="email" name="txtEmail" required>
+                                                <input 
+                                                    type="email" 
+                                                    name="txtEmail" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtTelefone">Telefone:</label>
-                                                <input type="text" name="txtTelefone" required>
+                                                <input 
+                                                    type="text" 
+                                                    name="txtTelefone" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtCaminhoImagem">Foto:</label>
-                                                <input type="file" id="txtCaminhoImagem" name="txtFoto" accept="image/*" required>
+                                                <input 
+                                                    type="file" 
+                                                    id="txtCaminhoImagem" 
+                                                    name="txtFoto" 
+                                                    accept="image/*" 
+                                                    required
+                                                >
                                             </div>
 
-                                            <div>
+                                            <div id="areaCropper" class="areaCropper">
                                                 <img 
                                                     id="previsaoImagem"
                                                 />

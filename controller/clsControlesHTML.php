@@ -38,7 +38,7 @@
                         <td>' . $telefone . '</td>
                         <td class=acoes> 
                             <!-- BOTAO PARA EDITAR PERFIL -->
-                            <a href="editarPerfil.php?id=' . $id . '" 
+                            <a href="profilePage.php?id=' . $id . '" 
                                 class="btn-acao btn-editar"
                             >
                                 <i class="bi bi-pencil-square"></i>

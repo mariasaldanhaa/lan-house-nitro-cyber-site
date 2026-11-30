@@ -12,6 +12,7 @@
     <link rel="icon" type="image/x-icon" href="../images/favicon.svg"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="../js/visualizarSenha.js"></script>
 </head>
 <body>
     <div class="container">
@@ -148,16 +149,26 @@
                             <span>Senha:</span>
                         </label>
 
-                        <input
-                            type="password"
-                            placeholder="Digite sua senha"
-                            id="login-password"
-                            name="txtPassword"
-                            required
-                        />
+                        <div class="campo-senha">
+                            <input
+                                type="password"
+                                placeholder="Digite sua senha"
+                                id="login-password"
+                                name="txtPassword"
+                                required
+                            />
+
+                            <button
+                                type="button"
+                                class="btn-visualizar-senha"
+                                onclick="visualizarSenha('login-password', this)"
+                                aria-label="Mostrar senha"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
                     </div>
                 </div>
-
                 <button type="submit" id="btnAcess">Acessar</button>
             </form>
         </div>
