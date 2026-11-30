@@ -324,6 +324,38 @@ body {
     cursor: not-allowed;
 }
 
+/* ---------- campo de senha com olhinho ---------- */
+.campo-senha {
+    position: relative;
+    width: 100%;
+}
+
+.form-cadastro .campo-senha input[type="password"],
+.form-cadastro .campo-senha input[type="text"] {
+    width: 100%;
+    padding-right: 46px;
+}
+
+.btn-visualizar-senha {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    color: var(--cor-texto-titulos-secundarios);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.btn-visualizar-senha:hover {
+    color: var(--cor-primaria-destaque);
+}
+
 /* ---------- footer ---------- */
 footer {
     background-color: #0B1220;
