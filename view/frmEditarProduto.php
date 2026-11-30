@@ -109,7 +109,8 @@
                 type="checkbox"
                 id="promocao_cartao"
                 name="promocao_cartao"
-                value="<?= (int) ($dadosProduto['promocao_cartao'] ?? 0) ===  1 ? 'checked' : '' ?>"
+                value="1"
+                <?= (int) ($dadosProduto['promocao_cartao'] ?? 0) ===  1 ? 'checked' : '' ?>"
             >
             <label for="promocao_cartao">
                 Aplicar preço promocional no cartão

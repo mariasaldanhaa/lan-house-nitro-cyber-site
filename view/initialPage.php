@@ -217,6 +217,23 @@
                                             </span>
                                         <?php } ?>
                                     </div>
+
+                                    <?php if ((int) $produto['max_parcelas'] > 1) { ?>
+                                        <?php
+                                            $precoCartao = (
+                                                (int) $produto['promocao_cartao'] === 1 &&
+                                                $produto['preco_promocional_produto'] !== null
+                                            ) ? $produto['preco_promocional_produto'] : $produto['preco_produto'];
+
+                                            $valorParcela = (float) $precoCartao / (int) $produto['max_parcelas'];
+                                        ?>
+
+                                        <p class="parcelamento">
+                                            <i class="fa-solid fa-credit-card"></i>
+                                            ou <?= (int) $produto['max_parcelas'] ?>x de
+                                            R$ <?= number_format($valorParcela, 2, ',', '.') ?>
+                                        </p>
+                                    <?php } ?>
                                 </div>
                             </a>
                         <?php } ?>
