@@ -55,8 +55,8 @@ btnUpload.addEventListener('click', () => {
 
             const imagemRecortada = new File (
                 [blob],
-                'foto-perfil.png',
-                { type: 'image/png' }
+                'foto-perfil.jpg',
+                { type: 'image/jpg' }
             );
             
             // substituindo o arquivo original pelo recortado
