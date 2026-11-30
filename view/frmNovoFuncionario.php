@@ -144,37 +144,69 @@
                                         <div class="campos-cadastro">
                                             <div class="campo-cadastro">
                                                 <label for="txtNome">Nome:</label>
-                                                <input type="text" id="txtNome" name="txtNome" required>
+                                                <input 
+                                                    type="text" 
+                                                    id="txtNome" 
+                                                    name="txtNome" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtSenha">Senha:</label>
-                                                <input type="password" name="txtSenha" minlength="6" required>
+                                                <input 
+                                                    type="password" 
+                                                    name="txtSenha" 
+                                                    minlength="6" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtCidade">Cidade:</label>
-                                                <input type="text" name="txtCidade" required>
+                                                <input 
+                                                    type="text" 
+                                                    name="txtCidade" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtEndereco">Endereço:</label>
-                                                <input type="text" name="txtEndereco" required>
+                                                <input 
+                                                    type="text" 
+                                                    name="txtEndereco" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtEmail">E-mail:</label>
-                                                <input type="email" name="txtEmail" required>
+                                                <input 
+                                                    type="email" 
+                                                    name="txtEmail" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtTelefone">Telefone:</label>
-                                                <input type="text" name="txtTelefone" required>
+                                                <input 
+                                                    type="text" 
+                                                    name="txtTelefone" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div class="campo-cadastro">
                                                 <label for="txtCaminhoImagem">Foto:</label>
-                                                <input type="file" id="txtCaminhoImagem" name="txtFoto" accept="image/*" required>
+                                                <input 
+                                                    type="file" 
+                                                    id="txtCaminhoImagem" 
+                                                    name="txtFoto" 
+                                                    accept="image/*" 
+                                                    required
+                                                >
                                             </div>
 
                                             <div id="areaCropper" class="areaCropper">
