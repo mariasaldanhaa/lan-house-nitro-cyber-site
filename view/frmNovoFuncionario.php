@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css">
+    <script src="../js/visualizarSenha.js"></script>
 </head>
     <body>
         <div class="container">
@@ -154,12 +155,25 @@
 
                                             <div class="campo-cadastro">
                                                 <label for="txtSenha">Senha:</label>
-                                                <input 
-                                                    type="password" 
-                                                    name="txtSenha" 
-                                                    minlength="6" 
-                                                    required
-                                                >
+
+                                                <div class="campo-senha">
+                                                    <input 
+                                                        type="password"
+                                                        id="txtSenha"
+                                                        name="txtSenha" 
+                                                        minlength="6" 
+                                                        required
+                                                    >
+
+                                                    <button
+                                                        type="button"
+                                                        class="btn-visualizar-senha"
+                                                        onclick="visualizarSenha('txtSenha', this)"
+                                                        aria-label="Mostrar senha"
+                                                    >
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
+                                                </div>
                                             </div>
 
                                             <div class="campo-cadastro">
